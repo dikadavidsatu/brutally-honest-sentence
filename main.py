@@ -17,11 +17,21 @@ SENTENCE = (
 )
 
 
+def build_entry() -> str:
+    """Return the single brutally honest bio sentence."""
+    text = SENTENCE
+    # One sentence only: exactly one terminal period, no other sentence ends.
+    assert text.count(".") == 1 and text.endswith("."), "entry must be one sentence"
+    return text
+
+
 def main() -> None:
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
+    text = build_entry()
+    assert 1 <= len(text) <= 280, "entry must be 1-280 characters"
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
+        f.write(text)
 
 
 if __name__ == "__main__":
